@@ -6,18 +6,12 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         racket-version: ['stable', 'current']
     steps:
       - uses: actions/checkout@v4
-      - uses: Bogdanp/setup-racket@v1.11
-        with:
-          architecture: x64
-          distribution: full
-          variant: CS
-          version: ${{ matrix.racket-version }}
       - name: Install package and dependencies
         run: raco pkg install --auto --link "$GITHUB_WORKSPACE"
       - name: Setup gate (dependency check)
